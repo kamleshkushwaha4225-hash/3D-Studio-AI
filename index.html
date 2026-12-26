@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>3D Studio AI</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#0b1020;color:#f8fafc;font-family:Arial,sans-serif}
+    header{padding:22px 18px;background:linear-gradient(135deg,#171d3a,#30205b)}
+    h1{margin:0;font-size:25px} header p{margin:8px 0 0;color:#cbd5e1;font-size:14px}
+    main{max-width:760px;margin:auto;padding:16px}
+    .card{background:#151d31;border:1px solid #293550;border-radius:16px;padding:16px;margin:14px 0}
+    label{display:block;font-size:14px;color:#cbd5e1;margin:13px 0 7px}
+    textarea,select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #3b4965;background:#0d1528;color:white;font-size:15px}
+    textarea{min-height:105px;resize:vertical}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    button{border:0;border-radius:11px;padding:13px 16px;font-weight:bold;font-size:15px;cursor:pointer}
+    .primary{width:100%;margin-top:16px;color:white;background:linear-gradient(90deg,#6757e8,#a23ad3)}
+    .secondary{background:#263451;color:#fff;width:100%}
+    .note{font-size:13px;line-height:1.5;color:#aebbd1}
+    .preview{border:1px dashed #53627f;border-radius:12px;padding:24px;text-align:center;color:#aebbd1;min-height:110px;display:grid;place-items:center}
+    footer{text-align:center;color:#8290aa;font-size:12px;padding:20px}
+    @media(max-width:420px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>🎬 3D Studio AI</h1>
+  <p>आपके विचार से 3D वीडियो बनाने का स्टूडियो</p>
+</header>
+<main>
+  <section class="card">
+    <h2>नया वीडियो बनाएं</h2>
+    <label for="prompt">वीडियो का आइडिया / Prompt</label>
+    <textarea id="prompt" placeholder="उदाहरण: एक छोटा 3D रोबोट हरे-भरे जंगल में चलता है..."></textarea>
+    <div class="grid">
+      <div><label for="ratio">Aspect Ratio</label>
+        <select id="ratio"><option value="16:9">16:9 (YouTube)</option><option value="9:16">9:16 (Reels/Shorts)</option></select>
+      </div>
+      <div><label for="duration">वीडियो अवधि</label>
+        <select id="duration"><option>5 सेकंड</option><option>8 सेकंड</option><option>15 सेकंड</option><option>30 सेकंड</option></select>
+      </div>
+      <div><label for="quality">Quality</label>
+        <select id="quality"><option>720p</option><option>1080p</option><option>4K</option></select>
+      </div>
+      <div><label for="model">Model</label>
+        <select id="model"><option>Free Model (Demo)</option><option>Premium Model (बाद में API जोड़ेंगे)</option></select>
+      </div>
+    </div>
+    <button class="primary" onclick="makePreview()">वीडियो सेटिंग तैयार करें</button>
+    <p class="note">अभी यह शुरुआती ऐप का डेमो है। असली वीडियो बनाने के लिए बाद में सुरक्षित Backend और AI वीडियो API जोड़ेंगे।</p>
+  </section>
+  <section class="card">
+    <h2>आपकी वीडियो रिक्वेस्ट</h2>
+    <div id="preview" class="preview">अभी कोई रिक्वेस्ट तैयार नहीं है।</div>
+    <button class="secondary" style="margin-top:12px" onclick="copyPrompt()">Prompt कॉपी करें</button>
+  </section>
+  <section class="card">
+    <h3>अगले चरण</h3>
+    <p class="note">1. इस ऐप को ऑनलाइन चलाना।<br>2. इसे मोबाइल पर इंस्टॉल होने वाला PWA बनाना।<br>3. Backend और AI वीडियो API जोड़ना।<br>4. Android APK पैकेज बनाना।</p>
+  </section>
+</main>
+<footer>3D Studio AI • शुरुआती प्रोटोटाइप</footer>
+<script>
+let currentText = "";
+function makePreview(){
+  const p=document.getElementById('prompt').value.trim();
+  if(!p){alert('पहले वीडियो का आइडिया लिखें।');return;}
+  currentText=`3D Studio AI Video Request\\nPrompt: ${p}\\nAspect Ratio: ${document.getElementById('ratio').value}\\nDuration: ${document.getElementById('duration').value}\\nQuality: ${document.getElementById('quality').value}\\nModel: ${document.getElementById('model').value}`;
+  document.getElementById('preview').textContent=currentText;
+}
+async function copyPrompt(){
+  if(!currentText){alert('पहले वीडियो सेटिंग तैयार करें।');return;}
+  try{await navigator.clipboard.writeText(currentText);alert('रिक्वेस्ट कॉपी हो गई।');}
+  catch(e){alert(currentText);}
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
