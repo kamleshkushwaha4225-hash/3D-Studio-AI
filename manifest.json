@@ -1,8 +1,9 @@
 {
   "name": "3D Studio AI",
-  "short_name": "3D Studio",
+  "short_name": "3D Studio AI",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#101426"
+  "background_color": "#080d1b",
+  "theme_color": "#0b1020",
+  "description": "AI video and image studio"
 }
